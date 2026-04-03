@@ -3,6 +3,8 @@ import Scoreboard from "./Scoreboard";
 import MarketingBudget from "./MarketingBudget";
 import CrewTargets from "./CrewTargets";
 
+const GOOGLE_DOC_URL = "https://docs.google.com/document/d/123u-Ztmo2JrPuFvsSNy-UhK_xDqHzaqgXCAUkT8DS7U/edit";
+
 function Nav() {
   const location = useLocation();
   const links = [
@@ -10,6 +12,7 @@ function Nav() {
     { to: "/scoreboard", label: "Sales Scoreboard" },
     { to: "/marketing-budget", label: "Marketing Budget" },
     { to: "/crew-targets", label: "Crew Targets" },
+    { to: "/data-questionnaire", label: "Data Questionnaire" },
   ];
   return (
     <nav style={{
@@ -65,6 +68,7 @@ function Home() {
             { to: "/scoreboard", icon: "📊", title: "Sales Scoreboard", desc: "Weekly projections vs actuals · YTD tracking · Monthly breakdown" },
             { to: "/marketing-budget", icon: "📣", title: "Marketing Budget", desc: "Channel allocation · Seasonal spend calendar · Activity breakdown" },
             { to: "/crew-targets", icon: "🎯", title: "Crew Targets", desc: "Barn · Farm · Office · Weekly metrics tied to revenue goals" },
+            { to: "/data-questionnaire", icon: "📋", title: "Data Questionnaire", desc: "Fill in your real numbers · Replace estimates · Improve dashboard accuracy" },
           ].map(card => (
             <Link key={card.to} to={card.to} style={{
               display: "flex", alignItems: "center", gap: 14,
@@ -89,6 +93,42 @@ function Home() {
   );
 }
 
+function DataQuestionnaire() {
+  return (
+    <div style={{
+      fontFamily: "'DM Sans', 'Segoe UI', sans-serif",
+      background: "linear-gradient(165deg, #0f1a0f 0%, #1a2a1a 30%, #0d1a0d 100%)",
+      color: "#e8ede6", minHeight: "100vh", padding: "24px 16px",
+      display: "flex", flexDirection: "column", alignItems: "center",
+    }}>
+      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+      <div style={{ width: "100%", maxWidth: 960, textAlign: "center", marginBottom: 16 }}>
+        <h1 style={{
+          fontFamily: "'Playfair Display', serif", fontSize: 24, fontWeight: 700,
+          margin: "0 0 8px",
+          background: "linear-gradient(90deg, #e8ede6, #a8d59b)",
+          WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
+        }}>Data Discovery Questionnaire</h1>
+        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", margin: "0 0 12px" }}>
+          Fill in your real numbers to improve dashboard accuracy.{" "}
+          <a href={GOOGLE_DOC_URL} target="_blank" rel="noopener noreferrer" style={{ color: "#a8d59b" }}>
+            Open in Google Docs
+          </a>
+        </p>
+      </div>
+      <iframe
+        src={GOOGLE_DOC_URL.replace(/\/edit.*$/, "/edit?embedded=true")}
+        style={{
+          width: "100%", maxWidth: 960, flex: 1, minHeight: "calc(100vh - 140px)",
+          border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12,
+          background: "#fff",
+        }}
+        title="Data Discovery Questionnaire"
+      />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -98,6 +138,7 @@ export default function App() {
         <Route path="/scoreboard" element={<Scoreboard />} />
         <Route path="/marketing-budget" element={<MarketingBudget />} />
         <Route path="/crew-targets" element={<CrewTargets />} />
+        <Route path="/data-questionnaire" element={<DataQuestionnaire />} />
       </Routes>
     </BrowserRouter>
   );
